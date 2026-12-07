@@ -21,9 +21,6 @@ public sealed class ToolboxPanel : Panel
     // Nudges the icon down to sit centered on the two text lines.
     private const int BrandIconTopOffset = 4;
 
-    private const string BrandIconResource =
-        "Shrike.Resources.Shrike.ico";
-
     private const string BrandDescription =
         "A manager for AI-generated Python tools, with categories and version history.";
 
@@ -230,18 +227,8 @@ public sealed class ToolboxPanel : Panel
     private static Control CreateBrandHeader()
     {
         var icon =
-            new ImageView
-            {
-                Image =
-                    EmbeddedImageLoader.LoadTintedBitmap(
-                        BrandIconResource,
-                        Ui.Ink),
-
-                Size =
-                    new Size(
-                        BrandIconSize,
-                        BrandIconSize)
-            };
+            new ShrikeMark(
+                BrandIconSize);
 
         var text =
             new StackLayout
