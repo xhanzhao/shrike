@@ -22,47 +22,30 @@ public static class EmbeddedImageLoader
     }
 
     /// <summary>
-    /// Loads an embedded image and repaints every pixel in one
-    /// color, keeping its alpha. Used for single-color artwork
-    /// that has to follow Rhino's light and dark themes.
+    /// Loads an embedded .ico with all of its sizes, so a control
+    /// can pick the sharpest one for its size and the screen scale.
     /// </summary>
-    public static Bitmap? LoadTintedBitmap(
-        string resourceName,
-        Color color)
+    public static Icon? LoadIcon(
+        string resourceName)
     {
-        using var source =
-            LoadBitmap(
+        var assembly =
+            Assembly.GetExecutingAssembly();
+
+        using var stream =
+            assembly.GetManifestResourceStream(
                 resourceName);
 
-        if (source is null)
+        if (stream is null)
             return null;
 
-        var tinted =
-            new Bitmap(
-                source.Width,
-                source.Height,
-                PixelFormat.Format32bppRgba);
+        // Copied so the icon does not depend on the resource
+        // stream staying open after this method returns.
+        var copy =
+            new MemoryStream();
 
-        using (var from = source.Lock())
-        using (var to = tinted.Lock())
-        {
-            for (var y = 0; y < source.Height; y++)
-            {
-                for (var x = 0; x < source.Width; x++)
-                {
-                    var alpha =
-                        from.GetPixel(x, y).A;
+        stream.CopyTo(copy);
+        copy.Position = 0;
 
-                    to.SetPixel(
-                        x,
-                        y,
-                        new Color(
-                            color,
-                            alpha));
-                }
-            }
-        }
-
-        return tinted;
+        return new Icon(copy);
     }
 }

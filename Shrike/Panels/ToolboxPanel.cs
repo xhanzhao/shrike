@@ -233,9 +233,11 @@ public sealed class ToolboxPanel : Panel
             new ImageView
             {
                 Image =
-                    EmbeddedImageLoader.LoadTintedBitmap(
-                        BrandIconResource,
-                        Ui.Ink),
+                    EmbeddedImageLoader.LoadIcon(
+                        BrandIconResource)
+                    ?.WithSize(
+                        BrandIconSize,
+                        BrandIconSize),
 
                 Size =
                     new Size(
